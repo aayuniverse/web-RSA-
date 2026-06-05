@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSA Cryptography App — Sistem Keamanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Disalin ke clipboard ✓</div>
+
+<!-- ═══════════════════════════ LANDING ═══════════════════════════ -->
+<div id="s-landing" class="screen on">
+  <div class="hero">
+    <div class="hero-badge">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:13px;height:13px">
+        <rect x="3" y="7" width="10" height="7" rx="1.5"/>
+        <path d="M5 7V5a3 3 0 016 0v2"/>
+      </svg>
+      RSA Cryptography
+    </div>
+    <h1>Enkripsi &amp; Dekripsi Pesan<br>Berbasis <span>Algoritma RSA</span></h1>
+    <p class="hero-desc">Implementasi RSA dari scratch tanpa library kriptografi, lengkap dengan visualisasi step-by-step pembangkitan kunci, enkripsi, dan dekripsi pesan teks.</p>
+    <button class="btn-primary" onclick="go('s-menu')">
+      Mulai Enkripsi
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="f-icon" style="background:#eff6ff;color:#2563eb">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="8" cy="15" r="4"/>
+          <line x1="11.28" y1="11.28" x2="20" y2="4"/>
+          <line x1="17" y1="5" x2="19" y2="7"/>
+        </svg>
+      </div>
+      <h3>Key Generation</h3>
+      <p>Bangkitkan pasangan kunci publik dan privat dari dua bilangan prima menggunakan algoritma RSA.</p>
+    </div>
+    <div class="feature">
+      <div class="f-icon" style="background:#f0fdf4;color:#16a34a">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+      <h3>Enkripsi</h3>
+      <p>Ubah pesan teks biasa menjadi ciphertext menggunakan kunci publik dengan rumus C = Mᵉ mod n.</p>
+    </div>
+    <div class="feature">
+      <div class="f-icon" style="background:#fff7ed;color:#d97706">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 019.9-1"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+        </svg>
+      </div>
+      <h3>Dekripsi</h3>
+      <p>Pulihkan ciphertext menjadi teks asli menggunakan kunci privat dengan rumus M = Cᵈ mod n.</p>
+    </div>
+  </div>
+  <div class="footer">© 2026 Kelompok 7 RSA — Sistem Keamanan</div>
+</div>
+
+<!-- ═══════════════════════════ MENU ═══════════════════════════ -->
+<div id="s-menu" class="screen">
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+      RSA App
+    </div>
+    <button class="nav-back" onclick="go('s-landing')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Beranda
+    </button>
+  </nav>
+  <div class="page">
+    <div class="sec-label">Menu utama</div>
+    <div class="sec-title">Pilih operasi</div>
+    <div class="sec-desc">Mulai dengan membangkitkan kunci terlebih dahulu, lalu enkripsi atau dekripsi pesan.</div>
+    <div class="menu-grid">
+      <div class="menu-card" id="mc-kg" onclick="go('s-keygen')">
+        <div class="mc-icon" style="background:#eff6ff;color:#2563eb">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8" cy="15" r="4"/>
+            <line x1="11.28" y1="11.28" x2="20" y2="4"/>
+            <line x1="17" y1="5" x2="19" y2="7"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <h3>Generate Key Pair</h3>
+          <p>Bangkitkan kunci publik dan privat RSA dari bilangan prima</p>
+        </div>
+        <span class="mc-badge" id="b-kg">Langkah 1</span>
+        <span class="mc-arrow">›</span>
+      </div>
+      <div class="menu-card" id="mc-en" onclick="go('s-enc')">
+        <div class="mc-icon" style="background:#f0fdf4;color:#16a34a">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <h3>Enkripsi Pesan</h3>
+          <p>Masukkan plaintext, dapatkan ciphertext beserta visualisasi proses</p>
+        </div>
+        <span class="mc-badge" id="b-en">Langkah 2</span>
+        <span class="mc-arrow">›</span>
+      </div>
+      <div class="menu-card" id="mc-de" onclick="go('s-dec')">
+        <div class="mc-icon" style="background:#fff7ed;color:#d97706">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 019.9-1"/>
+            <line x1="12" y1="12" x2="12" y2="16"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <h3>Dekripsi Pesan</h3>
+          <p>Masukkan ciphertext, pulihkan teks asli dengan kunci privat</p>
+        </div>
+        <span class="mc-badge" id="b-de">Langkah 3</span>
+        <span class="mc-arrow">›</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">© 2026 Kelompok 7 RSA — Sistem Keamanan</div>
+</div>
+
+<!-- ═══════════════════════════ KEY GEN ═══════════════════════════ -->
+<div id="s-keygen" class="screen">
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="8" cy="15" r="4"/>
+          <line x1="11.28" y1="11.28" x2="20" y2="4"/>
+          <line x1="17" y1="5" x2="19" y2="7"/>
+        </svg>
+      </div>
+      Generate Key
+    </div>
+    <div class="nav-right">
+      <div class="step-pills">
+        <span class="pill active" onclick="go('s-keygen')">1. Key Gen</span>
+        <span class="pill idle"   onclick="go('s-enc')">2. Enkripsi</span>
+        <span class="pill idle"   onclick="go('s-dec')">3. Dekripsi</span>
+      </div>
+      <button class="nav-back" onclick="go('s-menu')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Menu
+      </button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="sec-label">Langkah 1 dari 3</div>
+    <div class="sec-title">Pembangkitan kunci RSA</div>
+    <div class="sec-desc">Masukkan dua bilangan prima untuk membangkitkan pasangan kunci publik dan privat RSA.</div>
+    <div class="card">
+      <div class="sec-label" style="margin-bottom:14px">Input bilangan prima</div>
+      <div class="form-row">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Bilangan prima <strong>p</strong></label>
+          <input class="form-input" id="inp" placeholder="contoh: 61">
+          <div class="form-hint">Harus bilangan prima positif</div>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Bilangan prima <strong>q</strong></label>
+          <input class="form-input" id="inq" placeholder="contoh: 53">
+          <div class="form-hint">Harus berbeda dari p</div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" onclick="doKeygen()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+          </svg>
+          Generate Key Pair
+        </button>
+      </div>
+    </div>
+    <div id="kg-err"></div>
+    <div id="kg-out" style="display:none;margin-top:16px">
+      <div class="card">
+        <div class="sec-label" style="margin-bottom:12px">Nilai-nilai kunci</div>
+        <div class="key-grid" id="kgGrid"></div>
+        <div class="divider"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="key-item blue">
+            <div class="ki-label blue">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;margin-right:3px">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              Public Key
+            </div>
+            <div class="ki-val blue" id="pubKeyVal"></div>
+          </div>
+          <div class="key-item amber">
+            <div class="ki-label amber">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;margin-right:3px">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 019.9-1"/>
+              </svg>
+              Private Key
+            </div>
+            <div class="ki-val amber" id="privKeyVal"></div>
+          </div>
+        </div>
+      </div>
+      <div class="vis-wrap">
+        <div class="vis-heading">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="4" y1="5" x2="12" y2="5"/>
+            <line x1="4" y1="8" x2="12" y2="8"/>
+            <line x1="4" y1="11" x2="9" y2="11"/>
+          </svg>
+          Visualisasi proses key generation
+        </div>
+        <div class="vis-steps" id="kgVis"></div>
+      </div>
+      <div class="flex-end">
+        <button class="btn-next" onclick="go('s-enc')">
+          Lanjut ke Enkripsi
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">© 2026 Kelompok 7 RSA — Sistem Keamanan</div>
+</div>
+
+<!-- ═══════════════════════════ ENKRIPSI ═══════════════════════════ -->
+<div id="s-enc" class="screen">
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-icon" style="background:#16a34a">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+      Enkripsi
+    </div>
+    <div class="nav-right">
+      <div class="step-pills">
+        <span class="pill done"   onclick="go('s-keygen')">1. Key Gen</span>
+        <span class="pill active" onclick="go('s-enc')">2. Enkripsi</span>
+        <span class="pill idle"   onclick="go('s-dec')">3. Dekripsi</span>
+      </div>
+      <button class="nav-back" onclick="go('s-menu')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Menu
+      </button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="sec-label">Langkah 2 dari 3</div>
+    <div class="sec-title">Enkripsi pesan</div>
+    <div class="sec-desc">Masukkan pesan teks. Setiap karakter akan dienkripsi menggunakan kunci publik RSA.</div>
+    <div id="enc-keyinfo" style="margin-bottom:12px"></div>
+    <div class="card">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Pesan plaintext</label>
+        <textarea class="form-input form-textarea" id="inPlain" placeholder="Ketik pesan yang ingin dienkripsi..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" onclick="doEnc()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          Enkripsi Pesan
+        </button>
+      </div>
+    </div>
+    <div id="enc-err"></div>
+    <div id="enc-out" style="display:none;margin-top:16px">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="sec-label" style="margin:0">Hasil ciphertext</div>
+          <button class="btn-copy" onclick="copyText('encMono','Ciphertext disalin!')">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="5" width="8" height="9" rx="1"/>
+              <path d="M3 11V3a1 1 0 011-1h8"/>
+            </svg>
+            Salin
+          </button>
+        </div>
+        <div class="output-mono" id="encMono"></div>
+      </div>
+      <div class="vis-wrap">
+        <div class="vis-heading">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="4" y1="5" x2="12" y2="5"/>
+            <line x1="4" y1="8" x2="12" y2="8"/>
+            <line x1="4" y1="11" x2="9" y2="11"/>
+          </svg>
+          Visualisasi proses enkripsi
+        </div>
+        <div class="vis-steps" id="encVis"></div>
+      </div>
+      <div class="flex-end">
+        <button class="btn-next" onclick="go('s-dec')">
+          Lanjut ke Dekripsi
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">© 2026 Kelompok 7 RSA — Sistem Keamanan</div>
+</div>
+
+<!-- ═══════════════════════════ DEKRIPSI ═══════════════════════════ -->
+<div id="s-dec" class="screen">
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-icon" style="background:#d97706">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 019.9-1"/>
+          <line x1="12" y1="12" x2="12" y2="16"/>
+        </svg>
+      </div>
+      Dekripsi
+    </div>
+    <div class="nav-right">
+      <div class="step-pills">
+        <span class="pill done"   onclick="go('s-keygen')">1. Key Gen</span>
+        <span class="pill done"   onclick="go('s-enc')">2. Enkripsi</span>
+        <span class="pill active" onclick="go('s-dec')">3. Dekripsi</span>
+      </div>
+      <button class="nav-back" onclick="go('s-menu')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Menu
+      </button>
+    </div>
+  </nav>
+  <div class="page">
+    <div class="sec-label">Langkah 3 dari 3</div>
+    <div class="sec-title">Dekripsi pesan</div>
+    <div class="sec-desc">Masukkan ciphertext (angka dipisah spasi). Kunci privat RSA akan memulihkan pesan asli.</div>
+    <div id="dec-keyinfo" style="margin-bottom:12px"></div>
+    <div class="card">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Ciphertext</label>
+        <textarea class="form-input form-textarea" id="inCipher" placeholder="Masukkan ciphertext (angka dipisah spasi)..."></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" onclick="doDec()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 019.9-1"/>
+            <line x1="12" y1="12" x2="12" y2="16"/>
+          </svg>
+          Dekripsi Pesan
+        </button>
+      </div>
+    </div>
+    <div id="dec-err"></div>
+    <div id="dec-out" style="display:none;margin-top:16px">
+      <div class="vis-wrap">
+        <div class="vis-heading">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="4" y1="5" x2="12" y2="5"/>
+            <line x1="4" y1="8" x2="12" y2="8"/>
+            <line x1="4" y1="11" x2="9" y2="11"/>
+          </svg>
+          Visualisasi proses dekripsi
+        </div>
+        <div class="vis-steps" id="decVis"></div>
+      </div>
+      <div class="result-blue">
+        <div class="rb-label blue">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Hasil dekripsi — pesan asli
+        </div>
+        <div class="rb-val blue" id="decOut"></div>
+      </div>
+      <div class="flex-between">
+        <button class="btn-copy" onclick="copyText('decOut','Pesan asli disalin!')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="5" y="5" width="8" height="9" rx="1"/>
+            <path d="M3 11V3a1 1 0 011-1h8"/>
+          </svg>
+          Salin hasil
+        </button>
+        <button class="btn-next" onclick="go('s-menu')">
+          Kembali ke menu
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">© 2026 Kelompok 7 RSA — Sistem Keamanan</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
